@@ -7,6 +7,7 @@ const duplicateCount = document.getElementById("duplicateCount");
 const outputStatus = document.getElementById("outputStatus");
 const notice = document.getElementById("notice");
 const copyBtn = document.getElementById("copyBtn");
+const clearOutputBtn = document.getElementById("clearOutputBtn");
 
 let cleanedNumbers = [];
 
@@ -67,10 +68,23 @@ function cleanNumbers() {
     ? `${formatted.length} number${formatted.length === 1 ? "" : "s"} ready`
     : "No valid numbers found";
   copyBtn.disabled = formatted.length === 0;
+  clearOutputBtn.disabled = entries.length === 0;
 
   notice.textContent = formatted.length
     ? "Numbers cleaned. Duplicates are kept in the output; the duplicate counter helps you review them."
     : "No valid numbers were found. Check the input and try again.";
+}
+
+function clearOutput() {
+  cleanedNumbers = [];
+  output.value = "";
+  totalCount.textContent = "0";
+  invalidCount.textContent = "0";
+  duplicateCount.textContent = "0";
+  outputStatus.textContent = "No numbers processed yet";
+  copyBtn.disabled = true;
+  clearOutputBtn.disabled = true;
+  notice.textContent = "Output cleared. Your input is unchanged.";
 }
 
 async function copyAll() {
@@ -91,6 +105,7 @@ async function copyAll() {
 }
 
 document.getElementById("cleanBtn").addEventListener("click", cleanNumbers);
+clearOutputBtn.addEventListener("click", clearOutput);
 document.getElementById("clearInputBtn").addEventListener("click", () => {
   input.value = "";
   updateInputCount();
