@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Clean phone numbers and add the required 4 prefix.">
+  <title>Clean Numbers | Add 4</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark">4</div>
+      <div>
+        <p class="eyebrow">PHONE NUMBER TOOL</p>
+        <h1>Clean Numbers</h1>
+        <p class="subtitle">Clean your list and add <strong>4</strong> to the beginning of each number.</p>
+      </div>
+    </header>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="input-title">Input numbers</h2>
+          <p>Paste or type numbers below. One number per line works best.</p>
+        </div>
+        <span class="step">01 / INPUT</span>
+      </div>
+      <label class="sr-only" for="numbersInput">Paste numbers here</label>
+      <textarea id="numbersInput" spellcheck="false" placeholder="Paste numbers here...&#10;0712345678&#10;0723456789"></textarea>
+      <div class="input-meta">
+        <span id="inputCount">0 entries detected</span>
+        <span>Spaces, + signs, and hyphens are cleaned automatically.</span>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="cleanBtn" type="button">Clean &amp; Add 4</button>
+        <button class="btn btn-quiet" id="clearInputBtn" type="button">Clear input</button>
+      </div>
+    </section>
+
+    <section class="panel output-panel" aria-labelledby="output-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="output-title">Cleaned numbers</h2>
+          <p>Your formatted list will appear here, ready to copy.</p>
+        </div>
+        <span class="step">02 / OUTPUT</span>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">TOTAL NUMBERS</span>
+          <strong id="totalCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">INVALID / EMPTY</span>
+          <strong id="invalidCount">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">DUPLICATES</span>
+          <strong id="duplicateCount">0</strong>
+        </div>
+      </div>
+      <div class="output-wrap">
+        <div class="output-toolbar">
+          <span id="outputStatus">No numbers processed yet</span>
+          <button class="btn btn-copy" id="copyBtn" type="button" disabled>Copy All</button>
+        </div>
+        <textarea id="resultsOutput" readonly placeholder="Your cleaned numbers will appear here..." aria-label="Cleaned phone numbers"></textarea>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite">Your numbers are processed in this browser. They are not uploaded to a server.</p>
+    </section>
+
+    <footer>Clean Numbers <span>•</span> Simple, fast, and private</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
